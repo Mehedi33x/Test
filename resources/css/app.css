@@ -1,8 +1,4 @@
-/* resources/css/app.css */
-@tailwind base;
-@tailwind components;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;

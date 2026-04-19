@@ -6,6 +6,7 @@
 </template>
 
 <script>
+import { computed } from 'vue';
 import AppLayout from './components/Layout/AppLayout.vue';
 import HomeView from './views/HomeView.vue';
 import GoalsView from './views/GoalsView.vue';
@@ -49,7 +50,7 @@ export default {
 
   provide() {
     return {
-      currentView: this.currentView,
+      currentView: computed(() => this.currentView),
       setView: this.setView
     };
   },
@@ -61,12 +62,7 @@ export default {
   },
 
   mounted() {
-    // Listen for navigation events from child components
-    this.$root.$on('navigate', this.setView);
-  },
-
-  beforeUnmount() {
-    this.$root.$off('navigate', this.setView);
+    // Navigation is handled via provide/inject or emits
   }
 };
 </script>
